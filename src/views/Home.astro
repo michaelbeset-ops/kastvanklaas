@@ -325,9 +325,10 @@ const website = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `
       <p class="text-lg lg:col-span-4 lg:col-start-9">{T.ligging}</p>
     </div>
     <div class="mt-12 grid gap-8 lg:grid-cols-12">
-      <div class="relative overflow-hidden rounded-[24px] shadow-zacht lg:col-span-7">
-        <Picture src={pui} alt={T.puiAlt} formats={['avif']} fallbackFormat="webp" widths={[560, 900, 1200]}
-          sizes="(min-width: 1024px) 700px, 100vw" quality={68} class="aspect-[4/3] h-full w-full object-cover lg:aspect-auto" />
+      <div class="relative overflow-hidden rounded-[24px] shadow-zacht lg:col-span-7 lg:min-h-[560px]">
+        <Picture src={pui} alt={T.puiAlt} formats={['avif']} fallbackFormat="jpg" widths={[560, 900, 1200]}
+          sizes="(min-width: 1024px) 700px, 100vw" quality={68} loading="eager"
+          class="block aspect-[4/3] w-full object-cover lg:absolute lg:inset-0 lg:aspect-auto lg:h-full" />
         <div class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-[linear-gradient(180deg,transparent,#1f1812cc)] p-5 sm:p-6">
           <p class="font-kop text-lg font-bold text-wit [font-stretch:105%]">{T.puiOnder}</p>
         </div>
