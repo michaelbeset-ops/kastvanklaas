@@ -14,15 +14,15 @@ const T = {
 const score = taal === 'en' ? zaak.google.score.replace(',', '.') : zaak.google.score;
 const lijst = reviews.map((r, i) => ({ naam: r.naam, tekst: taal === 'nl' ? r.tekst : reviewsVertaald[taal][i] }));
 ---
-<section class="bg-ijs py-12 sm:py-20 lg:py-28" aria-labelledby="reviews-kop">
+<section class="donker bg-nacht py-14 text-mist sm:py-16 lg:py-20" aria-labelledby="reviews-kop">
   <div class="wrap">
     <div class="flex flex-wrap items-end justify-between gap-6">
       <div>
-        <p class="kicker text-stil">{T.kicker}</p>
-        <h2 id="reviews-kop" class="mt-3 text-4xl">{T.kop}</h2>
+        <p class="kicker text-saffraan">{T.kicker}</p>
+        <h2 id="reviews-kop" class="mt-3 text-4xl text-wit">{T.kop}</h2>
       </div>
       <div class="flex items-center gap-4">
-        <a href={zaak.google.link} rel="noopener" class="flex items-center gap-2 text-sm text-inkt no-underline hover:underline">
+        <a href={zaak.google.link} rel="noopener" class="flex items-center gap-2 text-sm text-wit no-underline hover:underline">
           <span class="flex text-saffraan" aria-hidden="true">{[1, 2, 3, 4, 5].map(() => <Icoon naam="ster" class="h-4 w-4" />)}</span>
           <b>{score}</b> {T.uit[0]} {zaak.google.aantal} {T.uit[1]}
         </a>
