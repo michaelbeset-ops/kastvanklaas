@@ -88,7 +88,10 @@ export function seoTitel(k: Kast) {
   const taal = k.toon.taal, s = SEO[taal];
   if (!k.naam) return `${s.fotoUitWinkel} ${k.id ?? k.slug}${s.merk}`;
   // Kortste variant die binnen 62 tekens (Google kapt rond 600 px af) past wint; kastnummer en "Leiden" blijven er altijd in.
-  const naam = k.toon.naam.replace(/\s{2,}/g, ' ');
+  // Namen als "Vitrinekast-Servieskast-Keukenkast-Indiakast" leesbaar maken voor de title (11-12-2026):
+  // zonder spaties kortte de code ze in tot "...Indiakas".
+  const leesbaar = (t: string) => taal !== 'nl' ? t : t.replace(/(\p{L})-(\p{Lu})/gu, (_m, a: string, b: string) => `${a}, ${b.toLowerCase()}`);
+  const naam = leesbaar(k.toon.naam.replace(/\s{2,}/g, ' '));
   // Niet elke kast komt uit India (bv. 6A6 is Frans): dan geen herkomst toevoegen.
   const elders = /frans|engels|hollands/i.test(k.naam);
   const india = INDIA.test(naam) || elders ? '' : s.uitIndia;
@@ -99,7 +102,7 @@ export function seoTitel(k: Kast) {
   const past = opties.find((t) => t.length <= 62);
   if (past) return past;
   const lab = label(k);
-  const kop = k.code ? `${k.code} ${lab}` : lab;
+  const kop = leesbaar(k.code ? `${k.code} ${lab}` : lab);
   const max = 62 - s.merk.length;
   let kortKop = kop.length <= max ? kop : kop.slice(0, kop.lastIndexOf(' ', max)).replace(/[,\s]+$/, '');
   // Niet eindigen op een los voorzetsel of voegwoord ("Vitrinenschrank mit | ..."). Alleen DE/EN, NL blijft zoals het was.
