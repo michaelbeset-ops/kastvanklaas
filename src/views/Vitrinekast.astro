@@ -30,4 +30,7 @@ const og = new URL((await getImage({ src: eerste.fotos[0].src, width: 1200, form
 ---
 <Basis titel={T.titel} beschrijving={T.beschrijving} pad="/vitrinekast-uit-india/" taal={taal} ogBeeld={og} schema={[kruimelSchema(kruimels)]}>
   <Collectie kasten={kasten} actief="india-kasten" huidigPad="/vitrinekast-uit-india/" titel={T.h1} kruimels={kruimels} soorten={chips} intro={T.intro} taal={taal} />
+  {taal === 'nl' && (
+    <p class="wrap mt-12 text-lg">Twijfel je tussen twee kasten? Lees <a class="underline decoration-saffraan underline-offset-4" href="/oude-indiase-kast-kopen/">waar je op let bij het kopen van een oude Indiase kast</a>.</p>
+  )}
 </Basis>
