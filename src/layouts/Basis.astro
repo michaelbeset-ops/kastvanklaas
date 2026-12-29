@@ -17,9 +17,10 @@ interface Props {
   // Talen waarin deze pagina indexeerbaar bestaat (voor hreflang). Standaard alle drie.
   // Een kast zonder vertaling: alleen 'nl', zodat Google niet naar een noindex-pagina wordt gestuurd.
   talen?: Taal[];
+  alleenNl?: boolean; // pagina zonder DE/EN-versie: de taalwisselaar gaat dan naar de collectie in die taal
   vertalingOntbreekt?: boolean; // DE/EN-kastpagina met Nederlandse tekst: noindex met reden
 }
-const { titel, beschrijving, pad, taal = 'nl', ogBeeld, schema = [], noindex = false, thuis = false, talen = TALEN, vertalingOntbreekt = false } = Astro.props;
+const { titel, beschrijving, pad, taal = 'nl', ogBeeld, schema = [], noindex = false, thuis = false, talen = TALEN, alleenNl = false, vertalingOntbreekt = false } = Astro.props;
 const info = TAAL_INFO[taal];
 const url = (t: Taal) => new URL(lp(t, pad), SITE).href;
 const canonical = url(taal);
@@ -71,7 +72,7 @@ const webPagina = {
   </head>
   <body class="min-h-screen bg-nacht">
     <a href="#inhoud" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-wit focus:px-4 focus:py-2">{UI[taal].naarInhoud}</a>
-    <Kop thuis={thuis} taal={taal} pad={pad} />
+    <Kop thuis={thuis} taal={taal} pad={pad} alleenNl={alleenNl} />
     <main id="inhoud" class="bg-wit pb-14 sm:pb-20 lg:pb-24">
       <slot />
     </main>

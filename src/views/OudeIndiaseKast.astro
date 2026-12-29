@@ -1,0 +1,63 @@
+---
+// Uitlegpagina "waar let je op bij een oude Indiase kast". Alleen Nederlands: er is geen vertaling, dus geen hreflang naar DE/EN.
+// Elk feit komt van de eigen site: de over-pagina, de home of de omschrijvingen die Klaas bij de kasten schreef (src/content/kasten).
+import { Picture } from 'astro:assets';
+import Basis from '../layouts/Basis.astro';
+import PaginaKop from '../components/PaginaKop.astro';
+import KastKaart from '../components/KastKaart.astro';
+import { alleKasten, kruimelSchema } from '../lib/kasten';
+import { waLink } from '../lib/site';
+import werkplaats from '../assets/site/india-werkplaats.jpg';
+
+const pad = '/oude-indiase-kast-kopen/';
+const h1 = 'Oude Indiase kast kopen, waar let je op?';
+const intro = 'Kijk eerst of de kast zelf oud is, of alleen het hout. Let daarna op de houtsoort, de verf, de deuren en de maten. Dan weet je wat je koopt.';
+const kasten = (await alleKasten('nl')).filter((k) => k.status === 'te-koop' && k.categorie === 'india-kasten' && k.code && k.maten && !/frans/i.test(k.naam)).slice(0, 4);
+---
+<Basis titel="Oude Indiase kast kopen, waar let je op? | Kast van Klaas"
+  beschrijving="Is de kast oud of alleen het hout? Lees waar je op let bij een oude Indiase kast, van teakhout en verf tot schuifdeuren en maten. Met uitleg van Kast van Klaas."
+  pad={pad} taal="nl" talen={['nl']} alleenNl
+  schema={[kruimelSchema([{ naam: 'Home', pad: '/' }, { naam: 'Oude Indiase kast kopen', pad }])]}>
+  <PaginaKop kruimel="Oude Indiase kast kopen" titel={h1} intro={intro} />
+
+  <div class="wrap mt-12 grid gap-10 sm:mt-16 md:grid-cols-12 md:gap-14">
+    <article class="space-y-5 text-lg leading-relaxed md:col-span-7 [&_a]:underline [&_a]:decoration-saffraan [&_a]:underline-offset-4 [&_h2]:pt-7 [&_h2]:text-3xl [&_h2:first-child]:pt-0">
+      <h2>Is de kast oud, of alleen het hout?</h2>
+      <p>In India worden ook nieuwe, kleurrijke meubels gemaakt van oud teakhout uit slooppanden. Het hout is dan oud, het meubel niet. Bij Klaas stond bijvoorbeeld een <a href="/webshop/india-kasten/dressoir-van-recyceld-teakwood/">dressoir van zulk teakhout</a>. Daar is niets mis mee, zolang je weet wat je koopt.</p>
+      <p>De oude kasten van Klaas zijn veelal minimaal zestig tot meer dan honderd jaar oud. Vraag bij een kast altijd naar de leeftijd en de herkomst. Weet de verkoper waar de kast vandaan komt en waar hij voor gebruikt is, dan zegt dat al veel.</p>
+
+      <h2>Van welk hout is hij gemaakt?</h2>
+      <p>De kasten van Klaas zijn van primair teakhout, dat steeds zeldzamer wordt. Teakhout is duurzaam en kan goed tegen vocht en insecten.</p>
+      <p>Niet elk oud kastje uit India is van teak. Klaas had ook eens een <a href="/webshop/india-kasten/india-kastje/">kastje van jungle wood</a>. Dat hout is iets minder van kwaliteit, maar het was wel een heel eigen stuk. Vraag er dus naar als het er niet bij staat.</p>
+
+      <h2>Wat zegt de kleur?</h2>
+      <p>In het noorden van India werden kasten vaker geschilderd. In het zuiden bleef het teakhout vaker zichtbaar. Kobaltblauw is een typische kleur uit Noord-India.</p>
+      <p>Oude verf mag er doorleefd uitzien. Een beetje sleetse plekken en kleurverschil horen bij een kast die lang gebruikt is. Wil je een andere kleur, vraag Klaas dan wat er kan.</p>
+
+      <h2>Wat is er aan de kast gedaan?</h2>
+      <p>Vraag of de kast is opgeknapt en door wie. Waar nodig laat Klaas zijn kasten in India restaureren door lokale meubelmakers, onder zijn toezicht. Daarna worden ze naar Nederland verscheept.</p>
+      <p>Heeft de kast schuifdeuren, schuif ze dan allemaal een keer open en dicht. Bij oude kasten geven de lagertjes nog weleens problemen. Klaas vervangt ze daarom.</p>
+
+      <h2>Past hij in huis?</h2>
+      <p>Een oude vitrinekast kan flink hoog zijn. In de collectie staan kasten van 236 centimeter. Meet daarom niet alleen de muur, maar ook je deuren, de gang en de trap. Sommige kasten bestaan uit twee delen, dat scheelt met naar binnen dragen.</p>
+      <p>Bij veel kasten op de site staan de maten erbij. Bezorgen kan tegen een vergoeding.</p>
+
+      <h2>Kom hem bekijken</h2>
+      <p>Op een foto zie je de kleur, in de winkel voel je het hout. Je vindt Klaas op de <a href="/contact/">Kaasmarkt 3 in Leiden</a>. Bekijk vooraf <a href="/webshop/cat/india-kasten/">alle kasten uit India</a> of alleen de <a href="/vitrinekast-uit-india/">vitrinekasten</a>. Hoe Klaas zijn kasten uitzoekt, lees je op de pagina <a href="/over-kast-van-klaas/">over Kast van Klaas</a>.</p>
+      <p class="pt-3"><a class="knop !no-underline" href={waLink('Hallo Klaas, ik heb een vraag over een oude Indiase kast.')} data-goatcounter-click="whatsapp-uitleg">Stel Klaas een vraag</a></p>
+    </article>
+    <figure class="md:col-span-5">
+      <Picture src={werkplaats} alt="Indiase meubelmakers in een werkplaats, voor gerestaureerde vitrinekasten" formats={['avif']} fallbackFormat="webp" widths={[480, 960]}
+        sizes="(min-width: 768px) 38vw, 100vw" quality={68} loading="lazy" class="h-auto w-full rounded-[24px] md:sticky md:top-28" />
+    </figure>
+  </div>
+
+  {kasten.length > 0 && (
+    <section class="wrap mt-16 sm:mt-20">
+      <h2 class="text-3xl">Nu te koop bij Klaas</h2>
+      <ul class="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+        {kasten.map((k) => <KastKaart kast={k} />)}
+      </ul>
+    </section>
+  )}
+</Basis>
